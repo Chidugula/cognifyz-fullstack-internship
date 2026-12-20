@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task 1 | Internship registration</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="card">
+    <p class="eyebrow">COGNIFYZ</p>
+    <h1>Start your<br><span>next chapter.</span></h1>
+    <% if (result?.name) { %><section class="notice" aria-live="polite"><strong>Thanks, <%= result.name %>.</strong><br>Registration received for <%= result.email %>.<br>Course: <%= result.course %></section><% } else { %>
+    <% if (result?.error) { %><p class="notice error" role="alert"><%= result.error %></p><% } %>
+    <form action="/register" method="post">
+      <label for="name">Full name</label><input id="name" name="name" autocomplete="name" required>
+      <label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required>
+      <fieldset><legend>Courses of interest</legend><% courses.forEach(course => { %><label class="choice"><input type="radio" name="course" value="<%= course %>" required> <%= course %></label><% }) %></fieldset>
+      <button type="submit">Submit registration <span aria-hidden="true">↗</span></button>
+    </form>
+    <% } %>
+  </main>
+</body>
+</html>

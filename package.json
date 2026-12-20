@@ -1,0 +1,16 @@
+{
+  "name": "cognifyz-fullstack-internship-tasks",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cognifyz full stack development internship tasks 1-4",
+  "scripts": {
+    "task1": "node level1/task1/server.js",
+    "task2": "node level1/task2/server.js",
+    "task3": "node level2/task3/server.js",
+    "task4": "node level2/task4/server.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.21.2"
+  }
+}
